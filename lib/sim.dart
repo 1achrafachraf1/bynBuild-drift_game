@@ -243,7 +243,8 @@ class Sim extends ChangeNotifier {
     if (drifting) {
       driftT += dt;
       noDrift = 0;
-      final nc = 1 + min(4, (driftT / 1.5).floor());
+      var nc = 1 + (driftT / 1.5).floor();
+      if (nc > 5) nc = 5;
       if (nc > combo) {
         combo = nc;
         events.add('combo');
